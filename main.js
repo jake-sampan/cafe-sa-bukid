@@ -3,28 +3,25 @@ const slider = document.getElementById("time");
 const readout = document.getElementById("time-readout");
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/* The balcony view: sky colours at each hour, blended in between. */
+/* Light on the balcony photo: [hour, top colour, bottom colour, strength]. */
 const SKY = [
-  [7, [255, 196, 150], [255, 232, 184]],
-  [9, [116, 184, 222], [226, 242, 240]],
-  [15, [104, 176, 218], [222, 240, 240]],
-  [17, [122, 160, 196], [255, 214, 140]],
-  [18, [104, 92, 140], [255, 146, 84]],
-  [19, [20, 28, 58], [74, 62, 106]],
+  [7, [255, 206, 160], [255, 230, 196], 0.7],
+  [9, [255, 240, 220], [255, 246, 232], 0],
+  [15, [255, 236, 200], [255, 240, 214], 0],
+  [17, [255, 206, 150], [255, 214, 150], 0.7],
+  [18, [150, 116, 160], [255, 156, 100], 0.85],
+  [19, [28, 38, 82], [70, 62, 110], 0.9],
 ];
 const mix = (a, b, f) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * f)).join(" ")})`;
 
 function paint(hour) {
   const i = Math.max(1, SKY.findIndex(([h]) => h >= hour));
-  const [h0, top0, low0] = SKY[i - 1];
-  const [h1, top1, low1] = SKY[i];
+  const [h0, top0, low0, a0] = SKY[i - 1];
+  const [h1, top1, low1, a1] = SKY[i];
   const f = (hour - h0) / (h1 - h0);
-  const day = (hour - 7) / 12;
   root.style.setProperty("--sky-top", mix(top0, top1, f));
   root.style.setProperty("--sky-low", mix(low0, low1, f));
-  root.style.setProperty("--night", Math.max(0, (hour - 16.5) / 2.5).toFixed(3));
-  root.style.setProperty("--sun-x", `${(12 + day * 76).toFixed(2)}%`);
-  root.style.setProperty("--sun-y", `${(62 - Math.sin(Math.PI * (0.12 + day * 0.88)) * 46).toFixed(2)}%`);
+  root.style.setProperty("--tint", (a0 + (a1 - a0) * f).toFixed(3));
   readout.textContent = clock(hour);
   slider.setAttribute("aria-valuetext", clock(hour));
 }

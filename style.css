@@ -8,11 +8,9 @@
   --display: "Rokkitt", Rockwell, "Roboto Slab", serif;
   --gutter: clamp(1.25rem, 5vw, 5rem);
   --header: 4.25rem;
-  --sky-top: rgb(116 184 222);
-  --sky-low: rgb(226 242 240);
-  --night: 0;
-  --sun-x: 30%;
-  --sun-y: 25%;
+  --sky-top: #fff;
+  --sky-low: #fff;
+  --tint: 0;
 }
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header) + 1rem); }
@@ -51,15 +49,9 @@ a { color: inherit; text-underline-offset: .2em; }
 
 /* Hero: the view from the balcony */
 .balcony { position: relative; display: flex; flex-direction: column; justify-content: space-between; min-height: max(38rem, calc(100svh - var(--header))); overflow: hidden; isolation: isolate; }
-.view { position: absolute; inset: 0; z-index: -1; background: linear-gradient(var(--sky-top), var(--sky-low) 68%); }
-.view > * { position: absolute; }
-.sun { left: var(--sun-x); top: var(--sun-y); width: clamp(5rem, 9vw, 8rem); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: var(--sun); box-shadow: 0 0 0 1.4rem rgb(255 196 46 / .28), 0 0 0 3.2rem rgb(255 196 46 / .14); }
-.land { inset: 0; width: 100%; height: 100%; }
-.dusk { inset: 0; background: linear-gradient(transparent 25%, #0e1838 75%); opacity: calc(var(--night) * .72); }
-.post { right: 9%; top: 0; bottom: 0; width: clamp(1.25rem, 2.4vw, 2.25rem); background: linear-gradient(90deg, #2a130b, #6d4029 45%, #2a130b); }
-.lantern { right: calc(9% + clamp(4.5rem, 9vw, 9rem)); top: 0; width: 3.5rem; height: 9.5rem; background: linear-gradient(#2a130b, #2a130b) 50% 0 / 2px 5.5rem no-repeat; }
-.lantern::before { content: ""; position: absolute; inset: 5.5rem 0 0; border: 3px solid #5a3018; border-radius: 3px; background: repeating-conic-gradient(#fff3cf 0 25%, #b98247 0 50%) 0 0 / 50% 50%; }
-.lantern::after { content: ""; position: absolute; left: 50%; top: 7.5rem; width: 20rem; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(rgb(255 205 110 / .85), transparent 65%); opacity: var(--night); }
+.view { position: absolute; inset: 0; z-index: -1; }
+.view img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 55%; }
+.light { position: absolute; inset: 0; background: linear-gradient(var(--sky-top), var(--sky-low) 68%); mix-blend-mode: multiply; opacity: var(--tint); }
 
 .sign { width: min(34rem, 100% - 2 * var(--gutter)); margin: 0 var(--gutter); padding-top: clamp(3rem, 9vh, 5.5rem); position: relative; }
 .sign::before { content: ""; position: absolute; inset: 0 24% auto 2.5rem; height: 9rem; z-index: -1; border-inline: 3px solid #2a130b; }
@@ -151,8 +143,6 @@ footer a { display: inline-block; padding: .4rem 0; margin-right: 1.5rem; }
   .call { padding: .4rem .8rem; font-size: .95rem; }
   .food, .visit, .offers, .farm .intro { grid-template-columns: 1fr; }
   .farm h2 { grid-row: auto; }
-  .lantern { display: none; }
-  .post { right: 4%; }
   .hint { display: block; margin: 0; }
 }
 @media (max-width: 860px) {
