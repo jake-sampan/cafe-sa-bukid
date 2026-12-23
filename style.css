@@ -54,7 +54,7 @@ a { color: inherit; text-underline-offset: .2em; }
 .light { position: absolute; inset: 0; background: linear-gradient(var(--sky-top), var(--sky-low) 68%); mix-blend-mode: multiply; opacity: var(--tint); }
 
 .sign { width: min(34rem, 100% - 2 * var(--gutter)); margin: 0 var(--gutter); padding-top: clamp(3rem, 9vh, 5.5rem); position: relative; }
-.sign::before { content: ""; position: absolute; inset: 0 24% auto 2.5rem; height: 9rem; z-index: -1; border-inline: 3px solid #2a130b; }
+.sign::before { content: ""; position: absolute; inset: 0 24% auto 2.5rem; height: 9rem; z-index: -1; background: url("images/rope.svg") 0 0 / 10px 8px repeat-y, url("images/rope.svg") 100% 0 / 10px 8px repeat-y; }
 .sign h1 { font-size: clamp(3.4rem, 8.2vw, 6.5rem); letter-spacing: -.03em; line-height: .86; }
 .sign h1 span { display: block; width: fit-content; min-width: 82%; padding: .16em .24em .06em; background: #fff; border-radius: 3px 7px 4px 6px; box-shadow: 0 4px 0 rgb(42 19 11 / .45); white-space: nowrap; }
 .sign h1 span:nth-child(1) { rotate: -.8deg; }
