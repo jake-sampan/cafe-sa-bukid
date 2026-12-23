@@ -60,3 +60,61 @@ const refresh = () => {
 };
 refresh();
 setInterval(refresh, 60000);
+
+/* Footer: one lantern for each of the next seven days. */
+const lanterns = document.getElementById("lanterns");
+const format = (day, options) => day.toLocaleDateString("en-US", { timeZone: "UTC", ...options });
+const stamp = (day) => day.toISOString().slice(0, 10).replaceAll("-", "");
+const week = nextDays(new Date(), 7);
+
+function choose(i) {
+  const { day, hours, open } = week[i];
+  const weekend = [0, 6].includes(day.getUTCDay());
+  const save = document.getElementById("day-save");
+  document.getElementById("day-name").textContent = format(day, { weekday: "long", month: "long", day: "numeric" });
+  document.getElementById("day-hours").textContent = open
+    ? `Open ${clock(hours.open)} to ${clock(hours.close)}`
+    : hours ? "Closed for the rest of today" : "Closed all day";
+  document.getElementById("day-tip").textContent = !open ? "Pick a lit lantern to see a day we are open."
+    : weekend ? "Weekends are busier. Call ahead if you have your heart set on a dish."
+    : "Weekdays are the quieter time to come.";
+  document.getElementById("day-hours").classList.toggle("shut", !open);
+  save.hidden = !open;
+  if (open) {
+    save.href = "https://calendar.google.com/calendar/render?" + new URLSearchParams({
+      action: "TEMPLATE",
+      text: "Café sa Bukid",
+      dates: `${stamp(day)}/${stamp(new Date(+day + DAY))}`,
+      details: `Open ${clock(hours.open)} to ${clock(hours.close)}. Call 0930 400 9175.`,
+      location: "Café sa Bukid, Kibangay, Lantapan, Bukidnon",
+    });
+  }
+}
+
+const first = Math.max(0, week.findIndex((d) => d.open));
+week.forEach(({ day, hours, open }, i) => {
+  const x = (i + 0.5) / week.length;
+  const state = !open ? "Closed" : hours.close < REGULAR.close ? `Till ${clock(hours.close).replace(" PM", "")}` : "Open";
+  const label = document.createElement("label");
+  label.className = open ? "lantern lit" : "lantern";
+  label.style.setProperty("--drop", 4 * x * (1 - x)); // follows the sag of the rope
+  label.style.setProperty("--i", i);
+  label.innerHTML = `<input type="radio" name="day"><span class="lamp">${day.getUTCDate()}</span><span class="day">${i ? format(day, { weekday: "short" }) : "Today"}</span><span class="state">${state}</span>`;
+  const input = label.firstChild;
+  input.setAttribute("aria-label", `${format(day, { weekday: "long", month: "long", day: "numeric" })}, ${state.toLowerCase()}`);
+  input.checked = i === first;
+  input.addEventListener("change", () => choose(i));
+  lanterns.append(label);
+});
+choose(first);
+lanterns.hidden = false;
+
+if (!calm) {
+  // The lanterns light one after another the first time they come into view.
+  lanterns.classList.add("waiting");
+  new IntersectionObserver(([entry], observer) => {
+    if (!entry.isIntersecting) return;
+    lanterns.classList.remove("waiting");
+    observer.disconnect();
+  }, { threshold: 0.4 }).observe(lanterns);
+}

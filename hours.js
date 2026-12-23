@@ -38,4 +38,15 @@ function cafeStatus(date) {
   return { open: false, text: "Closed for now. Please call ahead" };
 }
 
-if (typeof module !== "undefined") module.exports = { cafeStatus, clock };
+// The next `count` days from today; `open` is false once today's closing time has passed.
+function nextDays(date, count) {
+  const local = manila(date);
+  const now = local.getUTCHours() + local.getUTCMinutes() / 60;
+  return Array.from({ length: count }, (_, i) => {
+    const day = new Date(+local + i * DAY);
+    const hours = hoursOn(day);
+    return { day, hours, open: Boolean(hours) && !(i === 0 && now >= hours.close) };
+  });
+}
+
+if (typeof module !== "undefined") module.exports = { cafeStatus, clock, nextDays };

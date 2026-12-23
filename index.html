@@ -193,9 +193,31 @@
 </main>
 
 <footer>
-  <img class="logo" src="images/logo.webp" width="640" height="285" alt="Café sa Bukid" loading="lazy">
-  <p>Your home, every time. Daghang salamat!</p>
-  <p><a href="https://www.facebook.com/CafesaBukid/">Facebook</a> <a href="tel:+639304009175">0930 400 9175</a> <a href="mailto:cafesabukid@gmail.com">cafesabukid@gmail.com</a></p>
+  <h2>Which day are you coming up?</h2>
+  <fieldset class="lanterns" id="lanterns" hidden>
+    <legend>Choose a day. Lit lanterns are days we are open.</legend>
+    <svg class="string" viewBox="0 0 700 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q350 120 700 0"/><path d="M0 0Q350 120 700 0"/></svg>
+  </fieldset>
+  <div class="ending">
+    <div class="answer" aria-live="polite">
+      <h3 id="day-name">Every day</h3>
+      <p class="day-hours" id="day-hours">Open 7 AM to 7 PM</p>
+      <p id="day-tip">Weekdays are the quieter time to come.</p>
+      <div class="answer-actions">
+        <a class="button" id="day-save" href="#" target="_blank" rel="noopener" hidden>Add to Google Calendar</a>
+        <a class="button plain" href="tel:+639304009175">Call the café</a>
+      </div>
+    </div>
+    <div class="goodbye">
+      <img class="logo" src="images/logo.webp" width="640" height="285" alt="Café sa Bukid" loading="lazy">
+      <p>Your home, every time. Daghang salamat!</p>
+      <ul>
+        <li><a href="https://www.facebook.com/CafesaBukid/">Follow on Facebook</a></li>
+        <li><a href="mailto:cafesabukid@gmail.com">cafesabukid@gmail.com</a></li>
+        <li><a href="tel:+639304009175">0930 400 9175</a></li>
+      </ul>
+    </div>
+  </div>
 </footer>
 <script src="hours.js"></script>
 <script src="main.js"></script>
